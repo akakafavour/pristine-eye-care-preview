@@ -7,12 +7,12 @@ const sheetNav=[["Home","/"],["Services","/services"],["Frames & Lenses","/frame
 export function Header(){const[open,setOpen]=useState(false);
 useEffect(()=>{document.body.style.overflow=open?"hidden":"";return()=>{document.body.style.overflow=""}},[open]);
 return(<>
-<header className="header"><Link href="/" className="logo"><span className="logoeye">◉</span> PRISTINE <small>Eye Care</small></Link>
+<header className="header"><Link href="/" className="logo">PRISTINE <small>Eye Care</small></Link>
 <nav className="pillnav">{nav.map(([n,h])=><Link key={h} href={h}>{n}</Link>)}</nav>
 <div className="headright"><a className="phone" href={`tel:+${site.phone.intl}`}>{site.phone.value}</a><Link className="btn black" href="/book">Book a sight check <Arrow/></Link></div>
 <button className="menu" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(true)}>☰</button></header>
 {open&&<div className="sheet" role="dialog" aria-modal="true" aria-label="Menu">
-<div className="sheet-top"><Link href="/" className="logo" onClick={()=>setOpen(false)}><span className="logoeye">◉</span> PRISTINE <small>Eye Care</small></Link>
+<div className="sheet-top"><Link href="/" className="logo" onClick={()=>setOpen(false)}>PRISTINE <small>Eye Care</small></Link>
 <button className="sheet-close" onClick={()=>setOpen(false)} aria-label="Close">Close ×</button></div>
 <nav className="sheet-links">{sheetNav.map(([n,h])=><Link key={h} href={h} onClick={()=>setOpen(false)}>{n}</Link>)}</nav>
 <div className="sheet-foot">
@@ -21,17 +21,29 @@ return(<>
 <a href="https://instagram.com/pristine_eyecare" target="_blank">{site.instagram.value}</a>
 </div></div>}
 </>)}
+const PhoneIcon=()=>(<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>);
+const IgIcon=()=>(<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>);
 export function Footer(){return(<footer className="footer">
-<div className="wrap footblocks">
-<a href={site.mapUrl} target="_blank"><span>Address</span><strong>{site.address.value}</strong></a>
-<a href={`tel:+${site.phone.intl}`}><span>Phone</span><strong>{site.phone.value}</strong></a>
-<div><span>Hours</span><strong>{site.hours.value}</strong></div>
-<a href="https://instagram.com/pristine_eyecare" target="_blank"><span>Instagram</span><strong>{site.instagram.value}</strong></a>
-<nav className="footnav"><span>Pages</span>{nav.map(([n,h])=><Link key={h} href={h}>{n}</Link>)}</nav>
-<Link href="/book" className="footbook"><span>Book</span><strong>Book a sight check ↗</strong></Link>
+<div className="monument">
+<img src="/images/footer-terrain.png" alt="" style={{objectPosition:"center bottom"}}/>
+<div className="wrap foot-overlay">
+<div className="foot-sides">
+<div className="foot-left">
+<a href={site.mapUrl} target="_blank" className="foot-addr"><strong>{site.address.value}</strong></a>
+<p className="foot-hrs">{site.hours.value}</p>
 </div>
-<div className="monument"><img src="/images/footer-terrain.png" alt="" style={{objectPosition:"center bottom"}}/><h2>PRISTINE</h2><p>Prime sight. Your style.</p></div>
-<div className="wrap legal"><span>© 2026 Pristine Eye Care</span><span>{site.email.value}</span></div></footer>)}
+<div className="foot-right">
+<Link href="/book" className="foot-cta">Book a sight check ↗</Link>
+<div className="foot-icons">
+<a href={`tel:+${site.phone.intl}`} aria-label={`Call ${site.phone.value}`}><PhoneIcon/></a>
+<a href="https://instagram.com/pristine_eyecare" target="_blank" aria-label={`Instagram ${site.instagram.value}`}><IgIcon/></a>
+</div>
+</div>
+</div>
+<div className="foot-brand"><h2>PRISTINE</h2><p>Prime sight. Your style.</p></div>
+<div className="foot-legal"><span>© 2026 Pristine Eye Care</span><span>{site.email.value}</span></div>
+</div>
+</div></footer>)}
 export function ReviewCards({limit=4}:{limit?:number}){const ref=useRef<HTMLDivElement>(null);const paused=useRef(false);
 useEffect(()=>{const el=ref.current;if(!el)return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const id=setInterval(()=>{if(paused.current||document.hidden)return;const card=el.querySelector(".review") as HTMLElement|null;if(!card)return;const step=card.offsetWidth+16;const max=el.scrollWidth-el.clientWidth;if(el.scrollLeft>=max-8){el.scrollTo({left:0,behavior:"smooth"})}else{el.scrollBy({left:step,behavior:"smooth"})}},3600);return()=>clearInterval(id)},[]);
@@ -44,10 +56,6 @@ export function ReviewsShelf(){if(!reviews.ratingConfirmed)return null;return(
 </div>)}
 export function VisitBento(){return(<section className="wrap section"><h2 className="h2">Find us on <span className="faded">Timothy Lane.</span></h2><div className="visit">
 <a className="card big" href={site.mapUrl} target="_blank"><span>Address</span><strong>{site.address.value}</strong><em>Open map ↗</em></a>
-<a className="card" href={`tel:+${site.phone.intl}`}><span>Phone</span><strong>{site.phone.value}</strong></a>
-<a className="card" href={`mailto:${site.email.value}`}><span>Email</span><strong>{site.email.value}</strong></a>
-<a className="card" href="https://instagram.com/pristine_eyecare" target="_blank"><span>Instagram</span><strong>{site.instagram.value}</strong></a>
-<div className="card"><span>Hours</span><strong>{site.hours.value}</strong></div>
 <Link className="card redcard" href="/book"><strong>Book a sight check</strong><Arrow/></Link>
 </div></section>)}
 export const askFrames=wa("Hello Pristine Eye Care. I'd like to ask about frames.");

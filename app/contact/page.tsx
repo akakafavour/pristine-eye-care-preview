@@ -18,12 +18,4 @@ return(<><section className="wrap pagehero contact-hero paperbg"><h1 className="
 <a className="btn light" href={`mailto:${site.email.value}?subject=${encodeURIComponent("Pristine Eye Care — "+interest)}&body=${encodeURIComponent(msg)}`}>Send by email</a>
 <button className="btn light" onClick={()=>{navigator.clipboard?.writeText(msg);setCopied(true)}}>{copied?"Copied":"Copy message"}</button>
 <a className="btn black" href={`tel:+${site.phone.intl}`}>Call {site.phone.value}</a>
-</div></section>
-<section className="wrap section"><div className="contact-rows">
-<a href={site.mapUrl} target="_blank"><span>Address</span><strong>{site.address.value}</strong><em>Open map ↗</em></a>
-<a href={`tel:+${site.phone.intl}`}><span>Phone</span><strong>{site.phone.value}</strong></a>
-<a href={`mailto:${site.email.value}`}><span>Email</span><strong>{site.email.value}</strong></a>
-<a href="https://instagram.com/pristine_eyecare" target="_blank"><span>Instagram</span><strong>{site.instagram.value}</strong></a>
-<div><span>Hours</span><strong>{site.hours.value}</strong></div>
-<div className="sundays"><strong>Open Sundays. Yes, really.</strong></div>
 </div></section></>)}

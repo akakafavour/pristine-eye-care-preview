@@ -12,7 +12,7 @@ const send=()=>{setState("opening");window.open(wa(msg),"_blank");setTimeout(()=
 return(<><section className="wrap pagehero"><h1 className="display">Book a sight check.</h1><p>Appointments at Plot 12 Timothy Lane, Rumuola. Open 7am weekdays; Sundays 12–4.</p></section>
 <section className="wrap section book-sec"><div className="book-card">
 <div className="book-summary">
-<div className="logo"><span className="logoeye">◉</span> PRISTINE <small>Eye Care</small></div>
+<div className="logo">PRISTINE <small>Eye Care</small></div>
 <p className="book-tag">Prime sight. Your style.</p>
 <div className="book-meta">
 <div><span>Hours</span><strong>{site.hours.value}</strong></div>
