@@ -17,13 +17,12 @@ export function ServicesList() {
       <div className="svc-list">
         {services.map((sv, i) => (
           <div key={sv.slug} className={`svc-row${i === active ? " active" : ""}`} onMouseEnter={() => setActive(i)} onClick={() => setActive(i)}>
-            <span className="svc-row-num">{String(i + 1).padStart(2, "0")}</span>
             <div className="svc-row-main">
               <h3>{sv.name}</h3>
               <p>{sv.line}</p>
               <div className="svc-row-img"><img src={imgs[sv.slug].src} alt={imgs[sv.slug].alt} style={{ objectPosition: imgs[sv.slug].pos }} /></div>
             </div>
-            <Link className="svc-row-book" href={`/book?service=${sv.slug}`} aria-label={`Book this: ${sv.name}`}>Book this <span aria-hidden="true">→</span></Link>
+            <span className="svc-row-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg></span><Link className="svc-row-book" href={`/book?service=${sv.slug}`} aria-label={`Book this: ${sv.name}`}>Book this <span aria-hidden="true">→</span></Link>
           </div>
         ))}
       </div>

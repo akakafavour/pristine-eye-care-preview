@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";import {useEffect,useState} from "react";import {site,reviews,wa} from "../src/content/site";
+import Link from "next/link";import {useEffect,useRef,useState} from "react";import {site,reviews,wa} from "../src/content/site";
 export const WAIcon=()=>(<svg viewBox="0 0 24 24" aria-hidden="true" className="waicon"><path fill="#fff" d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.8c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.2-.8.9-1 1.1-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.5-.9-2.1-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3 2.8 1.2 3.3 1 3.9.9.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>);
 export const Arrow=()=>(<span className="disc">↗</span>);
 const nav=[["Home","/"],["Services","/services"],["Frames & Lenses","/frames-lenses"],["About","/about"],["Reviews","/reviews"],["Contact","/contact"]];
@@ -32,7 +32,11 @@ export function Footer(){return(<footer className="footer">
 </div>
 <div className="monument"><img src="/images/footer-terrain.png" alt="" style={{objectPosition:"center bottom"}}/><h2>PRISTINE</h2><p>Prime sight. Your style.</p></div>
 <div className="wrap legal"><span>© 2026 Pristine Eye Care</span><span>{site.email.value}</span></div></footer>)}
-export function ReviewCards({limit=4}:{limit?:number}){return(<div className="reviews">{reviews.items.filter(r=>r.confirmed).slice(0,limit).map(r=>(<article key={r.name} className="review"><div className="stars">★★★★★</div><p>“{r.quote}”</p><div className="revwho"><span className="avatar">{r.initial}</span><div><strong>{r.name}</strong><small>{r.relativeDate}</small></div><span className="gpill">Google review</span></div></article>))}</div>)}
+export function ReviewCards({limit=4}:{limit?:number}){const ref=useRef<HTMLDivElement>(null);const paused=useRef(false);
+useEffect(()=>{const el=ref.current;if(!el)return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const id=setInterval(()=>{if(paused.current||document.hidden)return;const card=el.querySelector(".review") as HTMLElement|null;if(!card)return;const step=card.offsetWidth+16;const max=el.scrollWidth-el.clientWidth;if(el.scrollLeft>=max-8){el.scrollTo({left:0,behavior:"smooth"})}else{el.scrollBy({left:step,behavior:"smooth"})}},3600);return()=>clearInterval(id)},[]);
+const pause=()=>{paused.current=true};const resume=()=>{paused.current=false};
+return(<div className="reviews" ref={ref} onMouseEnter={pause} onMouseLeave={resume} onTouchStart={pause} onTouchEnd={resume} onFocus={pause} onBlur={resume} aria-label="Patient reviews, auto-scrolling">{reviews.items.filter(r=>r.confirmed).slice(0,limit).map(r=>(<article key={r.name} className="review"><div className="stars">★★★★★</div><p>“{r.quote}”</p><div className="revwho"><span className="avatar">{r.initial}</span><div><strong>{r.name}</strong><small>{r.relativeDate}</small></div><span className="gpill">Google review</span></div></article>))}</div>)}
 export function ReviewsShelf(){if(!reviews.ratingConfirmed)return null;return(
 <div className="rev-shelf">
 <div className="rev-rating"><strong>4.9</strong><div className="stars">★★★★★</div><p>~269 Google reviews</p><a href={reviews.sourceUrl} target="_blank">Open Google profile ↗</a></div>

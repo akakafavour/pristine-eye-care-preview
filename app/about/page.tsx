@@ -10,7 +10,7 @@ export default function Page(){return(<><section className="wrap pagehero"><h1 c
 </section>
 <section className="wrap section"><div className="bento">
 <div className="card svc half"><h3>On Timothy Lane</h3><p>Plot 12 Timothy Lane, Rumuola, Port Harcourt. Open 7am weekdays and Sundays 12–4.</p></div>
-<div className="card svc half"><h3>The clinic</h3><p>Diagnostics and optical dispensing under one roof.</p></div>
+<div className="card svc half"><h3>The clinic</h3><p>Computerized eye examinations, diagnostics and optical dispensing under one roof. Paediatric patients welcome.</p></div>
 <div className="card svc half paperbg"><h3>PLEA Foundation</h3><p>{about.plea.value}</p></div>
 <div className="card svc half imgcard"><img src="/images/trial-lens.png" alt="Trial lens case and optical instruments" style={{objectPosition:"center 55%"}}/><h3>Equipment</h3><p>Trial lenses and in-clinic optical instruments.</p></div>
 </div></section></>)}

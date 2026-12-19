@@ -1,7 +1,7 @@
 export const IS_PREVIEW=true;
 export const site={name:"Pristine Eye Care",tagline:"Prime sight. Your style.",address:{value:"Plot 12 Timothy Lane, Rumuola, Port Harcourt",confirmed:true},phone:{value:"0808 944 2646",intl:"2348089442646",confirmed:true},email:{value:"pristineeyecare@gmail.com",confirmed:true},instagram:{value:"@pristine_eyecare",confirmed:true},hours:{value:"Mon–Fri 7am–6pm · Sat 7am–4:30pm · Sun 12–4pm",confirmed:true},mapUrl:"https://www.google.com/maps/search/?api=1&query=Pristine+Eye+Care+Plot+12+Timothy+Lane+Rumuola+Port+Harcourt"};
 export const services=[
-{slug:"eye-exam",name:"Comprehensive eye examination",line:"Vision, eye pressure, retina and front-of-eye check.",price:null,confirmed:true},
+{slug:"eye-exam",name:"Comprehensive eye examination",line:"Computerized examination — vision, eye pressure, retina and front-of-eye check.",price:null,confirmed:true},
 {slug:"glaucoma",name:"Glaucoma screening & management",line:"Pressure checks, optic nerve assessment and monitoring.",price:null,confirmed:true},
 {slug:"diagnostics",name:"Diagnostic imaging",line:"In-clinic retina and pressure diagnostics.",price:null,confirmed:true},
 {slug:"contact-lenses",name:"Contact lenses",line:"Fitting, trial and cosmetic lenses.",price:null,confirmed:true},
@@ -14,6 +14,7 @@ export const reviews={rating:4.9,count:269,ratingConfirmed:true,source:"Google P
 export const about={plea:{value:"Clinical partner for World Sight Day outreach. In 2024, 428 people received eye care through the outreach, with free two-month follow-up in partnership with Pristine Eye Care.",confirmed:true,source:"pleafoundation.org"},staff:{value:"11–50 staff",confirmed:false},team:{confirmed:false,items:[]}};
 export const wa=(msg:string)=>`https://wa.me/${site.phone.intl}?text=${encodeURIComponent(msg)}`;
 
+export const facts={computerizedExams:{value:"Center for computerized eye examinations",confirmed:true,source:"Instagram @pristine_eyecare bio, checked 19 Dec 2026"},designerEyewear:{value:"Home of designer eyewear",confirmed:true,source:"Instagram bio"},blueLenses:{value:"Blue lenses for computer use",confirmed:true,source:"Instagram bio"},paediatric:{value:"Paediatric patients welcome",confirmed:true,source:"Instagram Children's Day post"},worldSightDay2026:{value:"Three-day World Sight Day 2026 outreach",confirmed:true,source:"Instagram posts Oct 2026"},bookingLink:{value:"https://care.ecmsapx.com/appointment/D1PW2O",confirmed:true,source:"Instagram bio link"}};
 export const media={
 footerTerrain:{src:"/images/footer-terrain.png",placeholder:false},
 framesStack:{src:"/images/frames-stack.png",placeholder:false},
