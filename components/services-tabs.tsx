@@ -11,7 +11,7 @@ const services = [
 ];
 
 export function ServicesTabs() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState<number | null>(0);
   return (
     <section className="wrap section svc-tabs-section" aria-label="Services">
       <div className="svc-head"><h2>Services</h2></div>
@@ -20,17 +20,8 @@ export function ServicesTabs() {
         {services.map((s, i) => {
           const open = i === active;
           return (
-            <article
-              key={s.slug}
-              className={`svc-tab${open ? " active" : ""}`}
-              onMouseEnter={() => setActive(i)}
-              onClick={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              tabIndex={open ? -1 : 0}
-              role={open ? undefined : "button"}
-              aria-label={open ? undefined : s.name}
-              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActive(i); } }}
-            >
+            open ? (
+            <article key={s.slug} className="svc-tab active" onMouseEnter={() => setActive(i)}>
               {open ? (
                 <>
                   <img src={s.img} alt={s.alt} style={{ objectPosition: s.pos }} />
@@ -41,12 +32,22 @@ export function ServicesTabs() {
                   </div>
                   <Link className="svc-book" href={`/book?service=${s.slug}`} aria-label={`Book this: ${s.name}`}>Book this <span aria-hidden="true">↗</span></Link>
                 </>
-              ) : (
-                <>
-                  <span className="svc-vertical">{s.name}</span>
-                </>
-              )}
+              ) : null}
             </article>
+            ) : (
+            <button
+              type="button"
+              key={s.slug}
+              className="svc-tab"
+              onMouseEnter={() => setActive(i)}
+              onClick={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              aria-expanded={false}
+              aria-label={`Show ${s.name}`}
+            >
+              <span className="svc-vertical" aria-hidden="true">{s.name}</span>
+            </button>
+            )
           );
         })}
       </div>
@@ -56,12 +57,12 @@ export function ServicesTabs() {
           const open = i === active;
           return (
             <div key={s.slug} className={`svc-acc-item${open ? " active" : ""}`}>
-              <button type="button" className="svc-acc-row" onClick={() => setActive(i)} aria-expanded={open}>
+              <button type="button" className="svc-acc-row" onClick={() => setActive(open ? null : i)} aria-expanded={open} aria-controls={`svc-acc-panel-${s.slug}`}>
                 <span className="svc-acc-name">{s.name}</span>
                 <span className="svc-acc-plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
               </button>
               {open && (
-                <article className="svc-acc-card">
+                <article className="svc-acc-card" id={`svc-acc-panel-${s.slug}`} role="region" aria-label={s.name}>
                   <img src={s.img} alt={s.alt} style={{ objectPosition: s.pos }} />
                   <div className="svc-shade" />
                   <div className="svc-active-copy">
