@@ -101,7 +101,7 @@ export function Footer() {
         <p className="monument-word" aria-hidden="true">PRISTINE</p>
         <p>Prime sight. Your style.</p>
       </div>
-      <div className="wrap legal"><span>© 2026 Pristine Eye Care</span><span>{site.email.value}</span></div>
+      <div className="wrap legal"><span>© 2026 Pristine Eye Care</span><a href={`mailto:${site.email.value}`}>{site.email.value}</a></div>
     </footer>
   );
 }

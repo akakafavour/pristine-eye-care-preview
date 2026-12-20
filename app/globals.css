@@ -684,3 +684,11 @@ label.label{display:block}
 .svc-active-copy{animation:up .4s cubic-bezier(.22,1,.36,1) both}
 @media(max-width:639px){.avatar{flex-basis:40px}}
 @media(prefers-reduced-motion:reduce){.svc-active-copy{animation:none!important}}
+
+/* Footer audit 2026-12-20: mobile Instagram/Book were lone half-width cards
+   with an empty cell beside Instagram; both span the full row like Address/Pages.
+   Legal email is now a mailto link (same treatment as every other footer contact). */
+.legal a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:639px){
+  .footblocks>a:nth-child(4),.footblocks>.footbook{grid-column:span 2}
+}

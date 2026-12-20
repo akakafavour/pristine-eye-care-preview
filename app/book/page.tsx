@@ -2,7 +2,7 @@
 import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { services, site, wa } from "../../src/content/site";
-import { WAIcon, VisitBento } from "../../components/ui";
+import { WAIcon } from "../../components/ui";
 
 function hoursFor(d: Date) {
   const day = d.getDay();
@@ -130,7 +130,6 @@ function Inner() {
         </aside>
       </div>
     </section>
-    <VisitBento />
   </>);
 }
 
