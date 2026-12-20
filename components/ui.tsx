@@ -186,16 +186,15 @@ export function ReviewsShelf() {
 }
 
 export function VisitBento() {
+  // Slim closing band only: address / phone / hours / Instagram live once,
+  // in the footer directly below — repeating them here was the duplication
+  // Favour flagged on 2026-12-20.
   return (
-    <section className="wrap section">
+    <section className="wrap section visit-slim">
       <h2 className="h2">Find us on <span className="faded">Timothy Lane.</span></h2>
-      <div className="visit">
-        <a className="card big" href={site.mapUrl} target="_blank" rel="noopener noreferrer"><span>Address</span><strong>{site.address.value}</strong><em>Open map <span aria-hidden="true">↗</span></em><span className="sr-only">(opens in new tab)</span></a>
-        <a className="card" href={`tel:+${site.phone.intl}`}><span>Phone</span><strong>{site.phone.value}</strong></a>
-        <a className="card" href={`mailto:${site.email.value}`}><span>Email</span><strong>{site.email.value}</strong></a>
-        <a className="card" href="https://instagram.com/pristine_eyecare" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>{site.instagram.value}</strong><span className="sr-only">(opens in new tab)</span></a>
-        <div className="card"><span>Hours</span><strong>{site.hours.value}</strong></div>
-        <Link className="card redcard visit-book" href="/book"><strong>Book a sight check</strong><Arrow /></Link>
+      <div className="visit-actions">
+        <a className="btn black" href={site.mapUrl} target="_blank" rel="noopener noreferrer">Open map <Arrow /><span className="sr-only">(opens in new tab)</span></a>
+        <Link className="btn red" href="/book">Book a sight check <Arrow /></Link>
       </div>
     </section>
   );

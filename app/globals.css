@@ -692,3 +692,9 @@ label.label{display:block}
 @media(max-width:639px){
   .footblocks>a:nth-child(4),.footblocks>.footbook{grid-column:span 2}
 }
+
+/* Find-us slim band 2026-12-20: heading + map/book actions only.
+   Contact details appear once, in the footer below. */
+.visit-slim{padding-bottom:8px}
+.visit-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:639px){.visit-actions .btn{flex:1 1 100%;justify-content:center}}
